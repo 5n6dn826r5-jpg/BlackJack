@@ -96,7 +96,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stro
   <div id="bgs" aria-hidden="true"></div>
   <header class="mtop">
     <div class="brand"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M62 110C92 115 164 115 194 110C207 119 212 129 212 143C212 149.9 210.56 156.15 208.02 161.63L189.89 156.77C192.43 155.21 194.48 153.29 195.85 151C190.1 153.3 185.5 152.15 178.6 146.4C164.8 134.9 141.8 134.9 128 144.1C114.2 134.9 91.2 134.9 77.4 146.4C70.5 152.15 65.9 153.3 60.15 151C67.05 162.5 91.2 164.8 107.3 157.9C116.5 154.45 123.4 153.3 128 155.6C132.54 153.33 139.32 154.42 148.33 157.76L148 159.01L150.07 151.27L231.21 173.01L227.07 188.47L145.93 166.73L144.64 171.56L186.27 182.71C180.03 185.51 173.1 187 166 187C150 187 138 179 133 171C135 193 145 209 160 221H96C111 209 121 193 123 171C118 179 106 187 90 187C66 187 44 170 44 143C44 129 49 119 62 110ZM73 57H77.04C79.28 46.1 83.19 38.1 90 33C100 27 116 29 128 37C140 29 156 27 166 33C172.81 38.1 176.72 46.1 178.96 57H183V77.32C204.27 79.3 221.6 82.52 230 87C222 102 34 102 26 87C34.4 82.52 51.73 79.3 73 77.32ZM86 120V129L114 134L116 126ZM170 120 140 126 142 134 170 129Z"/></svg>Blackjack</div>
-    <div class="mtr"><button class="ib" id="infoBtn" aria-label="Statistik und Regeln"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button class="bank bankBtn" id="mBank" aria-label="Deine Chips"><i class="csi"></i><span class="adm hidden">Admin</span><span class="bankNum">1.000</span></button></div>
+    <div class="mtr"><button class="ib" id="infoBtn" aria-label="Statistik, Regeln und Ton"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button><button class="bank bankBtn" id="mBank" aria-label="Deine Chips"><i class="csi"></i><span class="adm hidden">Admin</span><span class="bankNum">1.000</span></button></div>
   </header>
   <div class="mhud">
     <div class="lvw"><span class="lvm" id="mLvN">1</span><div class="lvx"><span><b id="mLv">Level 1</b><em id="mEp" style="font-style:normal">0 / 60 EP</em></span><div class="xp"><i id="mXp"></i></div></div></div>
@@ -110,6 +110,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stro
       <button class="navb" id="next" aria-label="Nächste Stadt"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
     <button class="btn pri big" id="go">In Berlin spielen</button>
+    <button class="ghost gl" id="tischBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Mit Freunden spielen</button>
     <div class="foot2"><button class="ghost gl" id="storeBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Shop</button><button class="ghost gl" id="shopBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.5c3.2-1.7 15.8-1.7 19 0"/><path d="M5.8 15.6c.3-4.4 2-8.1 6.2-8.1s5.9 3.7 6.2 8.1"/><path d="M9.5 9c1.4 1.1 3.6 1.1 5 0"/><path d="M6.1 12.9c3.7.9 8.1.9 11.8 0"/></svg>Mert Abi</button></div>
   </div>
 </section>
@@ -437,6 +438,16 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .sw input:checked+.tr{background:var(--gold)}
 .sw input:checked+.tr::after{transform:translateX(20px);background:#2a1d05}
 .sw input:focus-visible+.tr{outline:2px solid var(--gold);outline-offset:2px}
+.vol{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:12px;height:56px;padding:0 16px;margin-top:8px;background:var(--s2);border-radius:12px;font-weight:500;transition:opacity .2s}
+.vol.off{opacity:.45}
+.vol input{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer}
+.vol input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--gold),var(--gold)) 0/var(--p,80%) 100% no-repeat,var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--t1);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.vol input::-moz-range-track{height:6px;border-radius:3px;background:var(--s1)}
+.vol input::-moz-range-progress{height:6px;border-radius:3px;background:var(--gold)}
+.vol input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--t1)}
+.vol input:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.vol b{font-weight:500;color:var(--t2);text-align:right;font-variant-numeric:tabular-nums}
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .seg button,.ranks button{height:44px;border-radius:10px;background:var(--s2);display:grid;place-items:center;font-weight:600;font-size:16px}
 .seg svg{width:20px;height:20px;fill:var(--t1)}
@@ -490,6 +501,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stro
   <div class="panel">
     <div class="sh"><h2>Statistik</h2><button class="x" data-close aria-label="Schließen"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div class="stats" id="stats"></div>
+    <h3>Ton</h3>
+    <label class="sw"><span>Soundeffekte</span><input type="checkbox" id="sndT"><span class="tr"></span></label>
+    <div class="vol" id="sndBox"><span id="sndL">Lautstärke</span><input type="range" id="sndV" min="0" max="100" step="5" aria-labelledby="sndL"><b id="sndN">80 %</b></div>
     <h3>Regeln</h3>
     <ul>
       <li>Nur Spielchips, kein echtes Geld</li>
@@ -580,12 +594,15 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 
 <div id="toast" class="hidden" role="status"><div id="toastIn"></div></div>
 
+<script src="sfx.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const $$=s=>document.querySelectorAll(s);
 const E='cubic-bezier(.2,.7,.2,1)';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SFX=window.Sfx||{play(){return false},recent(){return false},setOn(){},setVol(){},on(){return false},vol(){return 0}};
+function chipRun(n,delay=0){const k=Math.max(1,Math.min(decompose(n).length,5));for(let i=0;i<k;i++)SFX.play('chip',{at:RM?i*40:delay+340+i*70,db:-i*1.2})}
 const sleep=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,80):ms));
 const fmt=n=>n===Infinity?'∞':Math.round(n).toLocaleString('de-DE');
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -730,7 +747,7 @@ function decompose(n){const out=[];const vs=CHIPV.filter(v=>v<=city().max).rever
 /* Karten */
 let shoe=[],queue=[],qSuit=0;
 function newShoe(){shoe=[];for(let d=0;d<6;d++)for(const s of SU)for(const r of RA)shoe.push({r,s:s.k,red:s.red});for(let i=shoe.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shoe[i],shoe[j]]=[shoe[j],shoe[i]]}}
-function draw(){let c;if(queue.length){c=queue.shift();renderQueue()}else{if(shoe.length<52){newShoe();toast('Neu gemischt')}c=shoe.pop()}return{r:c.r,s:c.s,red:c.red}}
+function draw(){let c;if(queue.length){c=queue.shift();renderQueue()}else{if(shoe.length<52){newShoe();toast('Neu gemischt');SFX.play('shuffle')}c=shoe.pop()}return{r:c.r,s:c.s,red:c.red}}
 const val=c=>c.r==='A'?11:'JQK'.includes(c.r)?10:+c.r;
 function total(cs){let t=0,a=0;for(const c of cs){t+=val(c);if(c.r==='A')a++}while(t>21&&a){t-=10;a--}return{t,soft:a>0}}
 const isBJ=cs=>cs.length===2&&total(cs).t===21;
@@ -793,6 +810,7 @@ function cardHTML(c,o={}){
  return`<div class="c${c.red?' red':''}${o.pk?' pk':''}"${a}><div class="ix"><span>${c.r}</span>${suit(c.s)}</div>${face?`<div class="court">${c.r}</div>`:`<div class="pip">${suit(c.s)}</div>`}</div>`}
 function animateCards(){
  const nw=$$('#felt .c[data-new]'),fl=$$('#felt .c[data-flip]');
+ nw.forEach((el,i)=>SFX.play('deal',{at:RM?0:150+i*60}));fl.forEach(()=>SFX.play('flip',{at:RM?0:110}));
  if(RM){nw.forEach(e=>e.removeAttribute('data-new'));fl.forEach(e=>e.removeAttribute('data-flip'));return}
  const sb=$('shoeBox').getBoundingClientRect(),sx=sb.left+sb.width/2,sy=sb.top+sb.height/2;
  nw.forEach(el=>{el.removeAttribute('data-new');const r=el.getBoundingClientRect();
@@ -858,16 +876,16 @@ $('chips').addEventListener('click',e=>{
  if(dealer.length||hands.length){dealer=[];hands=[];hidePlaque();renderTable()}
  take(v);bet+=v;betChips.push(v);S.pend=bet;save();inFlight++;
  renderStack();showBank();updBet();
- fly(v,b,$('stack'),{dy:-(Math.min(betChips.length,MAXV)-1)*5}).then(()=>{inFlight--;renderStack()})});
+ fly(v,b,$('stack'),{dy:-(Math.min(betChips.length,MAXV)-1)*5}).then(()=>{inFlight--;renderStack()});SFX.play('chip',{at:RM?0:340})});
 $('spot').addEventListener('click',()=>{
  if(busy||phase!=='bet'||!betChips.length||inFlight)return;
  const n=Math.min(betChips.length,MAXV),top=$('stack').children[n-1],r=top?top.getBoundingClientRect():null;
  const v=betChips.pop();bet-=v;give(v);S.pend=bet;save();
- renderStack();showBank();updBet();if(r)fly(v,r,trayEl(v))});
+ renderStack();showBank();updBet();SFX.play('chipoff');if(r)fly(v,r,trayEl(v))});
 $('maxB').addEventListener('click',async()=>{
  if(busy||phase!=='bet'||inFlight)return;const t=maxTarget(),d=t-bet;if(d<=0)return;
  if(dealer.length||hands.length){dealer=[];hands=[];hidePlaque();renderTable()}
- take(d);bet=t;S.pend=bet;save();setBusy(true);showBank();
+ take(d);bet=t;S.pend=bet;save();setBusy(true);showBank();chipRun(d);
  await flyAmt(d,$('maxB'),$('stack'),{dy:-(Math.min(betChips.length,MAXV-1))*5});
  betChips=decompose(bet);renderStack();setBusy(false)});
 
@@ -889,13 +907,13 @@ async function deal(){
 async function afterIns(){
  setBusy(true);hidePlaque();
  if(val(dealer[0])>=10&&isBJ(dealer))return finish();
- if(ins){const a=$('insStack').getBoundingClientRect(),lost=ins;rNet-=ins;S.live-=ins;ins=0;save();renderIns(0);await flyAmt(lost,a,$('dCards'),{fade:1});toast('Kein Blackjack beim Dealer, Versicherung verloren')}
+ if(ins){const a=$('insStack').getBoundingClientRect(),lost=ins;rNet-=ins;S.live-=ins;ins=0;save();renderIns(0);SFX.play('lose');await flyAmt(lost,a,$('dCards'),{fade:1});toast('Kein Blackjack beim Dealer, Versicherung verloren')}
  if(isBJ(hands[0].cards))return finish();
  phase='play';showTray('play');renderTable();setBusy(false)}
 $('insYes').addEventListener('click',async()=>{
  if(busy||phase!=='ins')return;setBusy(true);
  const v=Math.ceil(hands[0].bet/2);take(v);ins=v;S.live+=v;save();showBank();
- await flyAmt(v,$('insYes'),$('insStack'));renderIns(v);afterIns()});
+ chipRun(v);await flyAmt(v,$('insYes'),$('insStack'));renderIns(v);afterIns()});
 $('insNo').addEventListener('click',()=>{if(!busy&&phase==='ins')afterIns()});
 
 async function hit(){
@@ -909,7 +927,7 @@ async function hit(){
 async function dbl(){
  if(busy||phase!=='play')return;const h=hands[cur];if(h.cards.length!==2||avail()<h.bet)return;
  setBusy(true);const v=h.bet;take(v);S.live+=v;h.bet*=2;h.dbl=true;h.lastHit=false;save();showBank();
- await flyAmt(v,$('dblB'),$('stack'));renderTable();
+ chipRun(v);await flyAmt(v,$('dblB'),$('stack'));renderTable();
  h.cards.push(draw());renderTable();await sleep(420);
  if(total(h.cards).t>21){plaque('Über 21');await sleep(750);hidePlaque()}
  next()}
@@ -917,7 +935,7 @@ async function split(){
  if(busy||phase!=='play')return;const h=hands[cur];
  if(!(h.cards.length===2&&val(h.cards[0])===val(h.cards[1])&&avail()>=h.bet))return;
  setBusy(true);take(h.bet);S.live+=h.bet;save();showBank();
- await flyAmt(h.bet,$('splB'),$('stack'));
+ chipRun(h.bet);await flyAmt(h.bet,$('splB'),$('stack'));
  const n={cards:[h.cards.pop()],bet:h.bet,done:false,split:true,hits:0};h.split=true;h.lastHit=false;h.hits=0;hands.splice(cur+1,0,n);
  renderTable();await sleep(200);
  h.cards.push(draw());renderTable();await sleep(360);
@@ -976,13 +994,13 @@ async function finish(){
  plaque(t,`${money}${prot?` · Schutzgeld +${fmt(prot)}`:''} · +${xp} EP`,net>0);
 
  let disp=stake();await sleep(250);
- if(lost){const a=$('stack').getBoundingClientRect();disp-=lost;renderStack(disp);await flyAmt(lost,a,$('dCards'),{fade:1})}
- if(prot){await flyAmt(prot,$('dCards'),$('stack'));disp+=prot;renderStack(disp)}
- if(won){await flyAmt(won,$('dCards'),$('stack'),{dy:-(Math.min(decompose(disp).length,MAXV-1))*5});disp+=won;renderStack(disp)}
- if(insWon){await flyAmt(insWon,$('dCards'),$('insStack'));renderIns(ins+insWon);await sleep(200);const a=$('insStack').getBoundingClientRect();renderIns(0);await flyAmt(ins+insWon,a,$('stack'));disp+=ins+insWon;renderStack(disp)}
+ if(lost){const a=$('stack').getBoundingClientRect();disp-=lost;renderStack(disp);SFX.play('lose');await flyAmt(lost,a,$('dCards'),{fade:1})}
+ if(prot){chipRun(prot);await flyAmt(prot,$('dCards'),$('stack'));disp+=prot;renderStack(disp)}
+ if(won){SFX.play(hands.some(h=>h.res==='bj')?'blackjack':'win',{at:RM?0:340});await flyAmt(won,$('dCards'),$('stack'),{dy:-(Math.min(decompose(disp).length,MAXV-1))*5});disp+=won;renderStack(disp)}
+ if(insWon){SFX.play('win',{at:RM?0:340});await flyAmt(insWon,$('dCards'),$('insStack'));renderIns(ins+insWon);await sleep(200);const a=$('insStack').getBoundingClientRect();renderIns(0);await flyAmt(ins+insWon,a,$('stack'));disp+=ins+insWon;renderStack(disp)}
  ins=0;phase='bet';bet=nb;betChips=decompose(nb);showTray('bet');
  if(P>nb){const a=$('stack').getBoundingClientRect();renderStack(nb);await flyAmt(P-nb,a,$('gBank'),{fade:1,s:.5})}
- else if(nb>P){await flyAmt(nb-P,$('chips'),$('stack'));renderStack(nb)}
+ else if(nb>P){chipRun(nb-P);await flyAmt(nb-P,$('chips'),$('stack'));renderStack(nb)}
  renderStack();showBank();setBusy(false);protRound=false;updProt();
  let newCity=null;
  if(ups.length){const l=ups[ups.length-1][0],b=ups.reduce((s,x)=>s+x[1],0),nc=CITIES.filter(x=>x.lvl>ups[0][0]-1&&x.lvl<=l&&!S.owned.includes(x.id));
@@ -1052,6 +1070,7 @@ $('sgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(!S.inf&&S.bank<item[2])return;const r=RECT(b);lArm=null;
  take(item[2]);S.looks.own.push(k);S.looks[stTab]=id;S.t.looks=S.looks.own.length-3;save();showBank();renderStore();popLook(id);
  flyAmt(item[2],$('stBank'),r,{fade:1,s:.6});toast(`<b>${item[1]}</b> gehört dir und ist ausgewählt`);checkAch()});
+$('tischBtn').addEventListener('click',()=>{save();location.href='tisch.html'});
 $('storeBtn').addEventListener('click',()=>{lArm=null;renderStore();$('store').querySelector('.ascroll').scrollTop=0;swap('store')});
 $('storeBack').addEventListener('click',()=>swap('menu').then(()=>{goTo(sel,false);updMenu()}));
 
@@ -1328,6 +1347,16 @@ $('bossBox').innerHTML=BOSS('psA',1);$('shopBoss').innerHTML=BOSS('psB');$('favB
 $('instBoss').innerHTML=BOSS('psE');$('cboss').innerHTML=BOSS('psF');$('instIcon').innerHTML=APPICON+'Blackjack';
 $('ilist').innerHTML=FK.map(k=>`<li><span class="fi">${ic(I[FAV[k].i])}</span><div><b>${FAV[k].n}</b><span>${FAV[k].d}</span></div></li>`).join('');
 if(S.live>0){S.bank+=S.live;S.live=0;save();setTimeout(()=>toast('Letzte Runde abgebrochen, Einsatz zurück'),400)}
+/* Ton: Schalter und Lautstärke in der Statistik, ein leiser Klick für Knöpfe */
+function sndUI(){const on=SFX.on(),v=Math.round(SFX.vol()*100);$('sndT').checked=on;$('sndV').value=v;$('sndV').style.setProperty('--p',v+'%');$('sndN').textContent=v+' %';$('sndBox').classList.toggle('off',!on);$('sndV').disabled=!on}
+$('sndT').addEventListener('change',e=>{SFX.setOn(e.target.checked);sndUI();if(e.target.checked)setTimeout(()=>SFX.play('chip'),60)});
+$('sndV').addEventListener('input',e=>{SFX.setVol(e.target.value/100);sndUI()});
+$('sndV').addEventListener('change',()=>SFX.play('chip'));
+$('infoBtn').addEventListener('click',sndUI);
+let sndBtn=null;
+document.addEventListener('click',e=>{const b=e.target.closest('button');sndBtn=b&&!b.disabled&&!b.classList.contains('chip')?b:null},true);
+document.addEventListener('click',()=>{if(sndBtn&&!SFX.recent())SFX.play('click');sndBtn=null});
+sndUI();
 newShoe();renderMenu();sel=Math.max(0,CITIES.findIndex(c=>c.id===S.city));
 checkAch(true);showBank();updMenu();requestAnimationFrame(()=>{goTo(sel,false);if(needGate())openGate();else maybeIntro()});
 }
